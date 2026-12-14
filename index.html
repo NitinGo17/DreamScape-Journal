@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamScape Journal - Your Magical Journaling Space</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Dancing Script for headings, Courier Prime for typewriter -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Courier+Prime:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles-bg" id="particles-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="glassmorphic-nav" id="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">✨ DreamScape Journal</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#journal" class="nav-link" data-section="journal">Journal</a>
+                <a href="#doodle" class="nav-link" data-section="doodle">Doodle</a>
+                <a href="#productivity" class="nav-link" data-section="productivity">Productivity</a>
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="section active" id="home">
+        <div class="hero-container">
+            <div class="floating-elements">
+                <div class="floating-cloud cloud-1">☁️</div>
+                <div class="floating-cloud cloud-2">☁️</div>
+                <div class="floating-cloud cloud-3">☁️</div>
+                <div class="floating-star star-1">⭐</div>
+                <div class="floating-star star-2">✨</div>
+                <div class="floating-star star-3">🌟</div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to Your</h1>
+                <h2 class="hero-subtitle">DreamScape Journal</h2>
+                <div class="typing-animation" id="typing-text">
+                    <span class="typed-text"></span>
+                    <span class="cursor">|</span>
+                </div>
+                <button class="cta-button" id="start-journaling">
+                    <span class="button-text">✨ Start Journaling</span>
+                    <div class="button-magic"></div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journal Section -->
+    <section class="section" id="journal">
+        <div class="journal-container">
+            <div class="journal-header">
+                <h2 class="section-title">📝 Your Journal</h2>
+                <div class="journal-meta">
+                    <span class="date-display" id="current-date"></span>
+                    <div class="word-count"><span id="word-count">0</span> words</div>
+                </div>
+            </div>
+            <div class="journal-editor">
+                <div class="paper-bg"></div>
+                <div class="editor-toolbar">
+                    <button class="tool-btn" data-command="bold" title="Bold">B</button>
+                    <button class="tool-btn" data-command="italic" title="Italic">I</button>
+                    <button class="tool-btn" data-command="underline" title="Underline">U</button>
+                    <div class="toolbar-divider"></div>
+                    <button class="tool-btn emoji-btn" title="Add Emoji">😊</button>
+                    <button class="tool-btn mood-btn" title="Set Mood">🎭</button>
+                </div>
+                <div class="editor-content">
+                    <div class="editor-textarea typewriter-area" contenteditable="true" id="journal-editor" placeholder="What's on your mind today? Let your thoughts flow..."></div>
+                </div>
+                <!-- Floating Action Button -->
+                <div class="floating-actions" id="floating-actions">
+                    <button class="fab-main" id="fab-main"><span class="fab-icon">+</span></button>
+                    <div class="fab-menu" id="fab-menu">
+                        <button class="fab-item" data-action="emoji" title="Add Emoji">😊</button>
+                        <button class="fab-item" data-action="image" title="Add Image">🖼️</button>
+                        <button class="fab-item" data-action="mood" title="Set Mood">🎭</button>
+                        <button class="fab-item" data-action="save" title="Save Entry">💾</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doodle Section -->
+    <section class="section" id="doodle">
+        <div class="doodle-container">
+            <div class="doodle-header">
+                <h2 class="section-title">🎨 Doodle Canvas</h2>
+                <button class="btn btn--secondary" id="save-doodle">Save Doodle to Entry</button>
+            </div>
+            <div class="canvas-container">
+                <canvas id="doodle-canvas" width="800" height="600"></canvas>
+                <div class="canvas-overlay" id="canvas-overlay">
+                    <div class="welcome-message">
+                        <h3>✨ Express Yourself</h3>
+                        <p>Click anywhere to start drawing your dreams...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="canvas-tools">
+                <div class="tool-group">
+                    <label class="tool-label">Brush Size</label>
+                    <input type="range" id="brush-size" min="1" max="50" value="5" class="slider">
+                    <span class="size-preview" id="size-preview"></span>
+                </div>
+                <div class="tool-group">
+                    <label class="tool-label">Colors</label>
+                    <div class="color-palette" id="color-palette">
+                        <div class="color-swatch active" data-color="#6B73FF"></div>
+                        <div class="color-swatch" data-color="#FF6B9D"></div>
+                        <div class="color-swatch" data-color="#4ECDC4"></div>
+                        <div class="color-swatch" data-color="#FFD700"></div>
+                        <div class="color-swatch" data-color="#FF6B6B"></div>
+                        <div class="color-swatch" data-color="#45B7D1"></div>
+                        <div class="color-swatch" data-color="#96CEB4"></div>
+                    </div>
+                </div>
+                <div class="tool-group">
+                    <button class="tool-btn" id="eraser-tool">🧹 Eraser</button>
+                    <button class="tool-btn" id="clear-canvas">🗑️ Clear All</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productivity Section -->
+    <section class="section" id="productivity">
+        <div class="productivity-container">
+            <h2 class="section-title">🎯 Productivity Zone</h2>
+            <div class="productivity-grid">
+                <!-- Todo List -->
+                <div class="productivity-card">
+                    <h3 class="card-title">✅ Today's Tasks</h3>
+                    <div class="todo-input-container">
+                        <input type="text" placeholder="Add a new dream to chase..." class="todo-input" id="todo-input">
+                        <button class="add-todo-btn" id="add-todo">+</button>
+                    </div>
+                    <div class="todo-list" id="todo-list"></div>
+                </div>
+                <!-- Streak Counter -->
+                <div class="productivity-card">
+                    <h3 class="card-title">🔥 Journaling Streak</h3>
+                    <div class="streak-display">
+                        <div class="current-streak"><span class="streak-number" id="current-streak">0</span><span class="streak-label">days</span></div>
+                        <div class="streak-flame" id="streak-flame">🔥</div>
+                    </div>
+                    <div class="streak-calendar" id="streak-calendar"></div>
+                </div>
+                <!-- Mood Tracker -->
+                <div class="productivity-card">
+                    <h3 class="card-title">😊 Mood Tracker</h3>
+                    <div class="mood-selector">
+                        <div class="mood-slider-container">
+                            <div class="mood-emojis">
+                                <span class="mood-emoji" data-mood="1">😢</span>
+                                <span class="mood-emoji" data-mood="2">😕</span>
+                                <span class="mood-emoji" data-mood="3">😐</span>
+                                <span class="mood-emoji" data-mood="4">😊</span>
+                                <span class="mood-emoji" data-mood="5">😄</span>
+                            </div>
+                            <input type="range" id="mood-slider" min="1" max="5" value="3" class="mood-range">
+                        </div>
+                        <div class="mood-display"><span class="current-mood" id="current-mood">😊</span><span class="mood-text" id="mood-text">Feeling good!</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emoji Picker Modal -->
+    <div class="modal" id="emoji-modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Choose an Emoji</h3><button class="close-modal" id="close-emoji-modal">×</button></div>
+            <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+    </div>
+
+    <!-- Image Upload Modal -->
+    <div class="modal" id="image-modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Upload Images</h3><button class="close-modal" id="close-image-modal">×</button></div>
+            <div class="image-drop-zone" id="image-drop-zone">
+                <p>Drag & drop images here or click to select.</p>
+                <input type="file" id="image-input" accept="image/png, image/jpeg, image/gif" multiple hidden>
+            </div>
+            <div class="image-preview" id="image-preview"></div>
+            <button class="btn btn--primary btn--full-width" id="save-images">Save Images to Entry</button>
+        </div>
+    </div>
+
+    <!-- AI Chat Modal -->
+    <div class="modal" id="chat-modal">
+        <div class="modal-content chat-modal-content">
+            <div class="modal-header"><h3>🌟 Dream AI Assistant</h3><button class="close-modal" id="close-chat-modal">×</button></div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-container"><input type="text" id="chat-input" placeholder="Ask me anything..." class="chat-input"><button class="btn btn--primary" id="send-chat">Send</button></div>
+        </div>
+    </div>
+
+    <!-- Help Avatar -->
+    <div class="help-avatar" id="help-avatar"><div class="avatar-body">🌟</div></div>
+
+    <!-- Audio elements for typewriter sound -->
+    <audio id="typing-sound" preload="auto"><source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUEJXfH8N2QQAoUXrTp66hVFApGn+DyvmAaAzuO1fDKeSUEJnjB7d+USQsNUaTu3Z5KEQ5QqOfvt2IdCDaQ2fHJeSUE= " type="audio/wav"></audio>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
